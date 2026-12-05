@@ -92,6 +92,17 @@ cp -r skills/the-goal ~/.claude/skills/        # or the skill folder of your age
 
 Then ask, for example, "find the constraint in deals.csv". The agent runs `goal`, reads the result and sends you the link and a screenshot.
 
+## Compared with other tools
+
+| Tool | Focus | Data source | Runs | Cost |
+|---|---|---|---|---|
+| **the-goal** | Constraint, TOC tests, clouds and trees | CSV file | Local, no network | Free, MIT |
+| [ActionableAgile Analytics](https://actionableagile.com/) | Cycle time, aging, forecasts | Jira, Azure, CSV, Excel | Jira app, Azure, SaaS | Paid, free trial |
+| [Nave](https://getnave.com/) | Flow metrics, forecasts | Jira, Azure DevOps, Trello, Asana, CSV | Hosted, EU | Quote per board, 14-day trial |
+| [Flying Logic](https://www.flyinglogic.com/) | Logic diagrams, TOC trees | You draw the diagram | Desktop: Windows, macOS, Linux | From $8.25/month, 14-day trial |
+
+Use the-goal to find the constraint in an export and test a TOC change, free and offline. Use ActionableAgile or Nave for a live tracker link and delivery forecasts. Use Flying Logic for large logic diagrams that you edit by hand.
+
 <details>
 <summary><b>CSV format</b></summary>
 
@@ -126,11 +137,14 @@ Put your own data in `local/cases/NAME/`. Git ignores `local/`. Start from [exam
 
 </details>
 
-## Security
+<details>
+<summary><b>Security</b></summary>
 
 - `goal serve` listens on `127.0.0.1` only.
 - The app loads no remote scripts, fonts or data.
 - Your data stays in `local/`, which Git ignores.
+
+</details>
 
 ## Develop
 
