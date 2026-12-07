@@ -7,36 +7,48 @@
 <style>
   :root { --accent: #c2352a; }
   @media (prefers-color-scheme: dark) { :root { --accent: #ef6f61; } }
-  .card img { display: block; width: 100%; height: auto; }
-  .shot { background: #fff; }
-  .pareto { left: 36px; top: 34px; width: 560px; }
-  .pareto .shot { padding: 4px 0 2px; }
-  .verdict { left: 64px; top: 236px; width: 612px; }
-  .verdict .shot { padding: 6px 4px 8px; }
-  .verdict header .end { font-family: var(--mono); font-size: 12px; }
+  .word { font-feature-settings: normal; }
+  .line { position: absolute; left: 556px; top: 0; height: 560px; width: 680px; }
+  .seg { position: absolute; width: 100px; border-radius: 10px;
+         background: color-mix(in oklab, var(--ink) 7%, var(--bg));
+         display: flex; align-items: center; justify-content: center; }
+  .seg .v { font-size: 26px; font-weight: 680; letter-spacing: -0.02em; color: var(--ink-2); }
+  .seg .v small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+  .seg.con { background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 22px 44px -12px color-mix(in oklab, var(--accent) 55%, transparent); }
+  .seg.con .v { color: var(--accent); }
+  .name { position: absolute; top: 412px; width: 100px; text-align: center; font-size: 14px; color: var(--ink-3); }
+  .name.con { color: var(--accent); font-weight: 650; }
+  .out { position: absolute; left: 584px; top: 242px; width: 96px; font-size: 13px; color: var(--ink-3); }
+  .out b { display: block; margin-top: 2px; font-size: 26px; font-weight: 680; letter-spacing: -0.02em; color: var(--ink); }
+  .out b small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+  svg { position: absolute; left: 0; top: 0; overflow: visible; }
 </style>
 </head>
 <body>
   <section class="copy">
-    <div class="mark"><i>G</i>the-goal-tools</div>
-    <h1>Find the constraint in your work.</h1>
-    <p class="sub">Give a CSV of stage times. Get the slowest stage, its top cause and the next step.</p>
-    <div class="proof">
-      <div><b>16</b><span>CLI commands</span></div>
-      <div><b>68</b><span>book concepts</span></div>
-      <div><b>0</b><span>network calls</span></div>
-    </div>
+    <div class="word">the-goal-tools<span>.</span></div>
+    <h1>Find the stage that sets the pace.</h1>
+    <p class="sub">Give stage times as a CSV. Get the constraint and the next step.</p>
   </section>
 
-  <div class="stage">
-    <div class="card pareto back">
-      <div class="shot"><img src="pareto-light.webp" alt=""></div>
-    </div>
-
-    <div class="card verdict">
-      <header><b>goal --show analyze deals.csv</b><span class="end">#/finder</span></header>
-      <div class="shot"><img src="verdict-light.webp" alt=""></div>
-    </div>
+  <!-- Capacity per day from examples/demo-crm/stages.json (height = cap x 16 px).
+       Output: goal flow --stages examples/demo-crm/stages.json, exploit step perDay 6.0. -->
+  <div class="line">
+    <svg width="680" height="560" aria-hidden="true">
+      <path d="M-20 280 H566" stroke="var(--rule)" stroke-width="2"/>
+      <path d="M558 273 L567 280 L558 287" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="seg" style="left:0;top:168px;height:224px"><span class="v">14<small>/day</small></span></div>
+    <div class="seg" style="left:110px;top:192px;height:176px"><span class="v">11<small>/day</small></span></div>
+    <div class="seg con" style="left:220px;top:232px;height:96px"><span class="v">6<small>/day</small></span></div>
+    <div class="seg" style="left:330px;top:200px;height:160px"><span class="v">10<small>/day</small></span></div>
+    <div class="seg" style="left:440px;top:208px;height:144px"><span class="v">9<small>/day</small></span></div>
+    <div class="name" style="left:0">Qualify</div>
+    <div class="name" style="left:110px">Demo</div>
+    <div class="name con" style="left:220px">Security</div>
+    <div class="name" style="left:330px">Proposal</div>
+    <div class="name" style="left:440px">Contract</div>
+    <div class="out">output<b>6<small>/day</small></b></div>
   </div>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="The bottleneck finder shows security review as the constraint with 45% of deal-days, over a Pareto chart of deal-days by stage">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="Five sales stages with their capacity per day: Qualify 14, Demo 11, Security 6, Proposal 10, Contract 9. Security is the constraint, so the output is 6 per day">
 </picture>
 
 # the-goal-tools
@@ -21,28 +21,21 @@ Find the constraint in your work, then test a change. A CLI, an agent skill and 
 
 ## Screens
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/finder-dark.png"><img src="docs/readme/finder-light.png" alt="Bottleneck finder: security review is the constraint with 45% of deal-days"></picture>
-      <br><b>Bottleneck finder</b><br><sub>Constraint, causes, WIP aging</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.png"><img src="docs/readme/flow-light.png" alt="Flow lab: net profit per day at each focusing step"></picture>
-      <br><b>Flow lab</b><br><sub>Five focusing steps, in dollars</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/mix-dark.png"><img src="docs/readme/mix-light.png" alt="T, I, OE: the cost view loses $300, the constraint view makes $300"></picture>
-      <br><b>T · I · OE</b><br><sub>Cost view against constraint view</sub>
-    </td>
-    <td align="center" width="50%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/cloud-dark.png"><img src="docs/readme/cloud-light.png" alt="Evaporating cloud rendered to SVG by the CLI"></picture>
-      <br><b>Thinking process</b><br><sub>Clouds and trees as SVG</sub>
-    </td>
-  </tr>
-</table>
+**Bottleneck finder.** The constraint, the causes of the wait and WIP aging.
+
+<img src="docs/readme/finder.webp" width="100%" alt="Bottleneck finder: security review is the constraint with 45% of deal-days; the top cause is SE capacity">
+
+**Flow lab.** The five focusing steps, in dollars per day.
+
+<img src="docs/readme/flow.webp" width="100%" alt="Flow lab: Security is the constraint; the best policy earns $745 a day more">
+
+**T, I, OE.** The cost view against the constraint view.
+
+<img src="docs/readme/mix.webp" width="100%" alt="T, I, OE: the cost view loses $300, the constraint view makes $300">
+
+**Thinking process.** Clouds and trees as SVG, from `goal cloud render`.
+
+<img src="docs/readme/cloud.webp" width="100%" alt="Evaporating cloud rendered to SVG by the CLI">
 
 The app also has **Machines** (does a new machine make money), **Buffers** (which order needs help now), the **Dice game** and a **Map** of each concept by chapter.
 
