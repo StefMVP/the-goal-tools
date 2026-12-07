@@ -35,8 +35,6 @@ Find the constraint in your work, then test a change. A CLI, an agent skill and 
 
 **Thinking process.** Clouds and trees as SVG, from `goal cloud render`.
 
-<img src="docs/readme/cloud.webp" width="100%" alt="Evaporating cloud rendered to SVG by the CLI">
-
 The app also has **Machines** (does a new machine make money), **Buffers** (which order needs help now), the **Dice game** and a **Map** of each concept by chapter.
 
 ## Quick start

@@ -40,9 +40,6 @@ const appUrl = (fileUrl: string) => `${base}/app/index.html#${fileUrl.split("#")
 const finder = goal("--show", "analyze", "examples/demo-crm/inputs/deals.csv", "--unit", "deal");
 const flow = goal("--show", "flow", "--stages", "examples/demo-crm/stages.json");
 const mix = goal("--show", "mix", "examples/pq.json");
-const cloudDoc = join(tmp, "cloud.json");
-writeFileSync(cloudDoc, run(["python3", "bin/goal", "cloud", "new"]));
-const cloudSvg = run(["python3", "bin/goal", "cloud", "render", cloudDoc, "--format", "svg"]);
 const term = run(["bin/goal", "analyze", "examples/demo-crm/inputs/deals.csv", "--unit", "deal"], { tty: true });
 
 const VW = 1440, VH = 900;
@@ -90,10 +87,6 @@ for (const theme of ["light", "dark"] as Theme[]) {
     await showApp(page, theme, url);
     await shot(`${name}-${theme}`);
   }
-  await page.setContent(frameHtml(theme, "goal cloud render cloud.json --format svg",
-    `<div class="view" style="display:flex;align-items:center;justify-content:center;padding:40px">${cloudSvg.replace("<svg ", '<svg style="width:100%;height:auto" ')}</div>`));
-  await page.waitForTimeout(300);
-  await shot(`cloud-${theme}`);
 }
 
 // ---------- demo: the dice game, play 20 rounds, then add the rope ----------
