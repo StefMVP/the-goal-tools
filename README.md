@@ -1,22 +1,11 @@
-<p align="center">
-  <img src="docs/readme/banner.png" alt="The Goal toolkit: find the constraint, then fix it" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="The bottleneck finder shows security review as the constraint with 45% of deal-days, over a Pareto chart of deal-days by stage">
+</picture>
 
-<p align="center">
-  <b>Find the constraint in your work, then test what to change.</b><br>
-  Theory of Constraints tools from <i>The Goal</i> by Eliyahu M. Goldratt: a CLI, an agent skill and a browser app.
-</p>
+# the-goal-tools
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-1f8a4c?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/CLI-Python%203%20stdlib-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3, standard library only">
-  <img src="https://img.shields.io/badge/app-no%20build%2C%20no%20CDN-6b7280?style=flat-square" alt="App with no build step and no CDN">
-  <img src="https://img.shields.io/badge/agent-skill-c2352a?style=flat-square" alt="Agent skill">
-</p>
-
-<p align="center">
-  <img src="docs/readme/demo.webp" width="100%" alt="Dice game: 20 rounds without a rope end with 32 units of WIP; the rope cuts WIP to 5 and ships the same 56 units">
-</p>
+Find the constraint in your work, then test a change. A CLI, an agent skill and a browser app for *The Goal* by Eliyahu Goldratt.
 
 ## Why
 
@@ -25,6 +14,10 @@
 - **Test a change before you make it.** Exploit, rope, buffer and extra capacity, with your policy against the best policy.
 - **Agent first.** An agent runs `goal` on your data and sends you a link to the exact result. You open it and explore.
 - **Local and small.** The CLI needs Python 3 only. The app is static HTML. It opens from `file://` and makes no network calls.
+
+<p align="center">
+  <img src="docs/readme/demo.webp" width="100%" alt="Dice game: 20 rounds without a rope end with 32 units of WIP; the rope cuts WIP to 5 and ships the same 56 units">
+</p>
 
 ## Screens
 
@@ -55,7 +48,7 @@ The app also has **Machines** (does a new machine make money), **Buffers** (whic
 
 ## Quick start
 
-You need Python 3 and a browser. Screenshots (`--shot`, `goal shot`) also need [playwright-cli](https://github.com/microsoft/playwright-cli).
+You need Python 3 (standard library only) and a browser. Screenshots (`--shot`, `goal shot`) also need [playwright-cli](https://github.com/microsoft/playwright-cli).
 
 ```sh
 git clone https://github.com/StefMVP/the-goal-tools.git && cd the-goal-tools
@@ -146,4 +139,4 @@ Notes for agents that change the code: [AGENTS.md](AGENTS.md).
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).

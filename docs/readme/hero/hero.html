@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>the-goal-tools hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #0e7490; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #3fb6cf; } }
+  .card img { display: block; width: 100%; height: auto; }
+  .shot { background: #fff; }
+  .pareto { left: 36px; top: 34px; width: 560px; }
+  .pareto .shot { padding: 4px 0 2px; }
+  .verdict { left: 64px; top: 236px; width: 612px; }
+  .verdict .shot { padding: 6px 4px 8px; }
+  .verdict header .end { font-family: var(--mono); font-size: 12px; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>G</i>the-goal-tools</div>
+    <h1>Find the constraint in your work.</h1>
+    <p class="sub">Give a CSV of stage times. Get the slowest stage, its top cause and the next step.</p>
+    <div class="proof">
+      <div><b>16</b><span>CLI commands</span></div>
+      <div><b>68</b><span>book concepts</span></div>
+      <div><b>0</b><span>network calls</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card pareto back">
+      <div class="shot"><img src="pareto-light.webp" alt=""></div>
+    </div>
+
+    <div class="card verdict">
+      <header><b>goal --show analyze deals.csv</b><span class="end">#/finder</span></header>
+      <div class="shot"><img src="verdict-light.webp" alt=""></div>
+    </div>
+  </div>
+</body>
+</html>
