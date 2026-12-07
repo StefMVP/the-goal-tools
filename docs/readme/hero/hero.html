@@ -5,50 +5,64 @@
 <title>the-goal-tools hero</title>
 <link rel="stylesheet" href="hero.css">
 <style>
-  :root { --accent: #c2352a; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #ef6f61; } }
-  .word { font-feature-settings: normal; }
-  .line { position: absolute; left: 556px; top: 0; height: 560px; width: 680px; }
-  .seg { position: absolute; width: 100px; border-radius: 10px;
-         background: color-mix(in oklab, var(--ink) 7%, var(--bg));
-         display: flex; align-items: center; justify-content: center; }
-  .seg .v { font-size: 26px; font-weight: 680; letter-spacing: -0.02em; color: var(--ink-2); }
-  .seg .v small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
-  .seg.con { background: var(--card); box-shadow: 0 0 0 2px var(--accent), 0 22px 44px -12px color-mix(in oklab, var(--accent) 55%, transparent); }
-  .seg.con .v { color: var(--accent); }
-  .name { position: absolute; top: 412px; width: 100px; text-align: center; font-size: 14px; color: var(--ink-3); }
-  .name.con { color: var(--accent); font-weight: 650; }
-  .out { position: absolute; left: 584px; top: 242px; width: 96px; font-size: 13px; color: var(--ink-3); }
-  .out b { display: block; margin-top: 2px; font-size: 26px; font-weight: 680; letter-spacing: -0.02em; color: var(--ink); }
-  .out b small { font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
-  svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  :root { --accent: #c2352a; --pipe: #e3e6eb; --pipe-edge: #cfd4dc; --dot: #3a3f48; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #ef6f61; --pipe: #1d2027; --pipe-edge: #2c313a; --dot: #c9ccd2; } }
+  body { background: radial-gradient(520px 380px at 72% 50%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%), var(--bg); }
+  svg.tp { position: absolute; left: 500px; top: 0; width: 760px; height: 560px; }
+  .seg { fill: var(--pipe); stroke: var(--pipe-edge); stroke-width: 1.5; }
+  .seg.c { fill: color-mix(in oklab, var(--accent) 16%, var(--pipe)); stroke: var(--accent); stroke-width: 2.5; }
+  .d { fill: var(--dot); }
+  .d.q { fill: var(--accent); }
+  .name { font: 600 14px var(--sans); fill: var(--ink-2); text-anchor: middle; }
+  .name.c { fill: var(--accent); }
+  .cap { font: 500 12px var(--sans); fill: var(--ink-3); text-anchor: middle; }
+  .tag { font: 700 13px var(--sans); fill: var(--accent); text-anchor: middle; }
+  .out { font: 700 30px var(--sans); fill: var(--ink); letter-spacing: -.02em; }
+  .outs { font: 500 13px var(--sans); fill: var(--ink-3); }
 </style>
 </head>
 <body>
   <section class="copy">
     <div class="word">the-goal-tools<span>.</span></div>
-    <h1>Find the stage that sets the pace.</h1>
-    <p class="sub">Give stage times as a CSV. Get the constraint and the next step.</p>
+    <h1>One stage sets your pace.</h1>
+    <p class="sub">Find the constraint in your stage times, then fix only that.</p>
   </section>
 
-  <!-- Capacity per day from examples/demo-crm/stages.json (height = cap x 16 px).
-       Output: goal flow --stages examples/demo-crm/stages.json, exploit step perDay 6.0. -->
-  <div class="line">
-    <svg width="680" height="560" aria-hidden="true">
-      <path d="M-20 280 H566" stroke="var(--rule)" stroke-width="2"/>
-      <path d="M558 273 L567 280 L558 287" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <div class="seg" style="left:0;top:168px;height:224px"><span class="v">14<small>/day</small></span></div>
-    <div class="seg" style="left:110px;top:192px;height:176px"><span class="v">11<small>/day</small></span></div>
-    <div class="seg con" style="left:220px;top:232px;height:96px"><span class="v">6<small>/day</small></span></div>
-    <div class="seg" style="left:330px;top:200px;height:160px"><span class="v">10<small>/day</small></span></div>
-    <div class="seg" style="left:440px;top:208px;height:144px"><span class="v">9<small>/day</small></span></div>
-    <div class="name" style="left:0">Qualify</div>
-    <div class="name" style="left:110px">Demo</div>
-    <div class="name con" style="left:220px">Security</div>
-    <div class="name" style="left:330px">Proposal</div>
-    <div class="name" style="left:440px">Contract</div>
-    <div class="out">output<b>6<small>/day</small></b></div>
-  </div>
+  <!-- Capacity per day from examples/demo-crm/stages.json: 14, 11, 6, 10, 9. Height = 12 px per unit. -->
+  <svg class="tp" viewBox="0 0 760 560" aria-hidden="true">
+    <rect class="seg" x="40"  y="196" width="112" height="168" rx="14"/>
+    <rect class="seg" x="160" y="214" width="112" height="132" rx="14"/>
+    <rect class="seg c" x="280" y="244" width="112" height="72" rx="12"/>
+    <rect class="seg" x="400" y="220" width="112" height="120" rx="14"/>
+    <rect class="seg" x="520" y="226" width="112" height="108" rx="14"/>
+
+    <!-- Qualify: steady flow -->
+    <g class="d"><circle cx="70" cy="250" r="6"/><circle cx="104" cy="290" r="6"/><circle cx="76" cy="326" r="6"/><circle cx="122" cy="236" r="6"/><circle cx="128" cy="314" r="6"/></g>
+    <!-- Demo: the pile-up in front of the constraint -->
+    <g class="d q">
+      <circle cx="196" cy="236" r="6"/><circle cx="214" cy="252" r="6"/><circle cx="232" cy="236" r="6"/><circle cx="250" cy="252" r="6"/>
+      <circle cx="196" cy="268" r="6"/><circle cx="214" cy="284" r="6"/><circle cx="232" cy="268" r="6"/><circle cx="250" cy="284" r="6"/>
+      <circle cx="196" cy="300" r="6"/><circle cx="214" cy="316" r="6"/><circle cx="232" cy="300" r="6"/><circle cx="250" cy="316" r="6"/>
+      <circle cx="232" cy="332" r="6"/><circle cx="178" cy="284" r="6"/>
+    </g>
+    <!-- Security: full, slow -->
+    <g class="d"><circle cx="314" cy="270" r="6"/><circle cx="342" cy="290" r="6"/><circle cx="366" cy="268" r="6"/></g>
+    <!-- after the constraint: starved -->
+    <g class="d" opacity=".55"><circle cx="452" cy="280" r="6"/><circle cx="584" cy="280" r="6"/></g>
+
+    <text class="tag" x="336" y="228">constraint</text>
+    <text class="tag" x="216" y="196" style="fill:var(--ink-3);font-weight:600">work waits here</text>
+
+    <text class="name" x="96" y="394">Qualify</text><text class="cap" x="96" y="412">14/day</text>
+    <text class="name" x="216" y="394">Demo</text><text class="cap" x="216" y="412">11/day</text>
+    <text class="name c" x="336" y="394">Security</text><text class="cap" x="336" y="412" style="fill:var(--accent)">6/day</text>
+    <text class="name" x="456" y="394">Proposal</text><text class="cap" x="456" y="412">10/day</text>
+    <text class="name" x="576" y="394">Contract</text><text class="cap" x="576" y="412">9/day</text>
+
+    <path d="M640 280 H 668" stroke="var(--ink-3)" stroke-width="2" fill="none"/>
+    <path d="M662 273 L 670 280 L 662 287" stroke="var(--ink-3)" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text class="out" x="678" y="290">6</text>
+    <text class="outs" x="678" y="308">per day out</text>
+  </svg>
 </body>
 </html>
